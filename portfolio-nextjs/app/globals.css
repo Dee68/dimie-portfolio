@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+/* 
+  If your old app had custom colors or fonts in tailwind.config.js, 
+  you define them here in the @theme block.
+*/
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Enable dark mode using the 'class' strategy (needed for next-themes) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    @apply bg-white text-slate-900 antialiased;
+  }
+  .dark body {
+    @apply bg-slate-950 text-white;
+  }
+}
