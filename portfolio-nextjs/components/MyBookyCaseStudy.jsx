@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import ThemeToggle from './ThemeToggle'
 import { FiArrowLeft, FiInfo, FiExternalLink } from 'react-icons/fi'
-import Footer from './Footer'
 
 function MyBookyCaseStudy() {
   return (
@@ -13,7 +12,7 @@ function MyBookyCaseStudy() {
           <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
 
             <Link
-              href="/"
+              href="/#projects"
               className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
             >
               <FiArrowLeft size={16} />
@@ -640,7 +639,6 @@ function MyBookyCaseStudy() {
         </div>
       </section>
     </main>
-    <Footer />
     </>
   )
 }
