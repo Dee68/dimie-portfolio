@@ -1,36 +1,146 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Dimie Egberipou — Portfolio
 
-## Getting Started
+[Live Site](https://dwe-portfolio-self.vercel.app)
 
-First, run the development server:
+Personal portfolio for Dimie Egberipou, a full-stack software developer based in Ireland. Showcases selected projects, technical background, and case studies — with detailed write-ups on the architecture and production decisions behind each one.
+
+![Portfolio homepage](public/og-image.png)
+
+## Features
+
+- **Multi-page architecture** with a homepage, three project case studies, and per-project metadata
+- **Dark/light mode** with system preference detection (no flash of incorrect theme)
+- **Fully static, server-rendered pages** — every route is pre-rendered as HTML for optimal SEO
+- **Rich social previews** — OpenGraph and Twitter cards, verified with opengraph.xyz
+- **Accessible navigation** with active-section highlighting and mobile menu
+- **Responsive** across mobile, tablet, and desktop breakpoints
+
+## Stack
+
+| Layer | Technologies |
+|---|---|
+| Framework | Next.js 16 (App Router) |
+| Language | TypeScript |
+| Styling | Tailwind CSS v4 |
+| Theming | next-themes |
+| Icons | react-icons |
+| Deployment | Vercel |
+
+## Why Next.js?
+
+The portfolio was originally built with **Vite + React Router** as a single-page application. It was migrated to **Next.js** in late 2025 for one reason: **SEO**.
+
+A Vite SPA renders entirely client-side. When a search engine crawls the site, it receives an empty HTML shell and has to execute JavaScript to see content. Googlebot handles this reasonably well, but:
+
+- **Bing** and other crawlers are far less reliable at executing JavaScript
+- **Social platforms** (LinkedIn, WhatsApp, Slack, Twitter) read the raw HTML — they don't run JS at all
+- **Link previews** were broken because OG meta tags were injected client-side
+
+The Next.js migration gave:
+
+- **Fully static prerendering** — every page is pre-built as HTML (`○ Static` in the build output)
+- **Server-rendered metadata** — OG tags, titles, descriptions in the raw HTML
+- **Automatic image optimization** via `next/image`
+- **Per-route metadata** using the Metadata API
+- **Automatic code splitting** and route-based bundling
+
+## Project Structure
+portfolio-nextjs/
+
+├── app/ # Next.js AppRouter
+│ ├── layout.tsx # Root layout + metadata (SEO, OG, Twitter cards)
+│ ├── page.tsx # Homepage
+│ ├── globals.css # Tailwind v4 + custom CSS
+│ └── projects/
+│ ├── accomm-management/ # Accommodation Center case study
+│ ├── d-bookshop/ # D-BookShop case study
+│ └── mybooky/ # MyBooky case study
+│
+├── components/
+│ ├── Navbar.tsx # Fixed nav with active-section tracking
+│ ├── Hero.tsx # Landing section
+│ ├── About.tsx # About section
+│ ├── Projects.tsx # Project grid
+│ ├── ProjectCard.tsx # Reusable project card
+│ ├── Skills.tsx # Skills section
+│ ├── Education.tsx # Education timeline
+│ ├── Contact.tsx # Contact section
+│ ├── Footer.tsx
+│ ├── ThemeToggle.tsx # Dark/light toggle (next-themes)
+│ ├── ThemeProvider.tsx # next-themes wrapper
+│ └── AccommManagementCaseStudy.tsx # Case study content
+│
+├── hooks/
+│ └── useActiveSection.ts # IntersectionObserver-based active nav tracking
+│
+├── public/
+│ ├── og-image.png # Social preview (1200×630)
+│ ├── favicon.ico
+│ ├── robots.txt
+│ ├── sitemap.xml
+│ └── projects/ # Case study screenshots
+│ └── accomm_management/
+│
+├── next.config.ts # Next.js config (Turbopack disabled for Tailwind v4)
+└── postcss.config.mjs # Tailwind v4 PostCSS setup
+
+text
+
+## Running Locally
+
+**Prerequisites:** Node.js 20+, npm
 
 ```bash
+# Install dependencies
+npm install
+
+# Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+# Open http://localhost:3000
+Building for Production
+bash
+npm run build
+npm run start
+The build should produce 7 static routes (homepage, 3 case studies, 404, and any nested layouts), all pre-rendered as HTML.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Deployment
+Deployed on Vercel. Any push to main triggers an automatic deployment.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Build settings:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Framework preset: Next.js
 
-## Learn More
+Node version: 20.x
 
-To learn more about Next.js, take a look at the following resources:
+Build command: npm run build
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+SEO Checklist
+☑ Metadata API with title, description, keywords, authors
+☑ OpenGraph tags (LinkedIn, Facebook, WhatsApp, Slack)
+☑ Twitter card tags
+☑ Canonical URL via metadataBase
+☑ Google Search Console verification
+☑ robots.txt and sitemap.xml
+☑ Static HTML prerendering for every route
+☑ Accessible, semantic HTML (<main>, <section>, <article>)
+☑ Alt text on all images
+☑ Dark mode without flash of incorrect theme
+Accessibility
+Semantic landmarks (<nav>, <main>, <section>, <footer>)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Keyboard-navigable mobile menu with proper ARIA attributes
 
-## Deploy on Vercel
+Focus states on interactive elements
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Colour contrast meets WCAG AA
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Contact
+Portfolio: dwe-portfolio-self.vercel.app
+
+GitHub: github.com/Dee68
+
+License
+Personal portfolio — content and design by Dimie Egberipou. Code is available for reference.
+
+
+
