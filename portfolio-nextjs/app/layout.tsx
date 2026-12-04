@@ -22,6 +22,9 @@ export const metadata: Metadata = {
 
   // ── 2. Canonical URL (prevents duplicate content issues) ──
   metadataBase: new URL('https://dwe-portfolio-self.vercel.app'),
+  verification: {
+    google: '<meta name="google-site-verification" content="IxdR6qIJ5DvvRNNtiIJdYn5kiJmn__KG0Ei1dmbE3kE" />'
+  },
 
   // ── 3. OpenGraph (LinkedIn, Facebook, WhatsApp, Slack) ──
   openGraph: {
