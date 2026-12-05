@@ -7,8 +7,16 @@ export const metadata = {
   description: "Migrating My React Portfolio from Vite to Next.js: Why, How, and What Broke.",
   openGraph: {
     title: "My Portfolio Was Invisible to Bing. Here's How Next.js Fixed It",
-    description: "A deep dive into migrating a React portfolio from Vite to Next.js, including the 5 bugs that broke production.",
-    type: 'article',
+    description: "Migrating My React Portfolio from Vite to Next.js: Why, How, and What Broke.",
+    type: "article",
+    images: [
+      {
+        url: "/og-image.png", // Or create a specific blog banner image!
+        width: 1200,
+        height: 630,
+        alt: "Vite to Next.js Migration",
+      },
+    ],
   },
 };
 
