@@ -1629,9 +1629,6 @@ function AccommManagementCaseStudy(){
 
             </div>
             </section>
-            
-              
-          
 
         </main>
         </>
