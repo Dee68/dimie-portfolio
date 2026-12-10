@@ -248,7 +248,7 @@ function Contact() {
               </a>
 
               <a
-                href="https://www.linkedin.com/in/dimie-w-283-e/"
+                href="https://www.linkedin.com/in/dimie-egberipou/"
                 target="_blank"
                 rel="noreferrer"
                 className="rounded-lg border border-slate-300 bg-white px-5 py-3 font-medium text-slate-900 transition hover:border-slate-400 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:hover:border-slate-500 dark:hover:bg-slate-900"
