@@ -22,7 +22,7 @@ const NAV_ITEMS = [
   { href: '/#skills', label: 'Skills' },
   { href: '/#education', label: 'Education' },
   { href: '/#contact', label: 'Contact' },
-  {href: '/blog/vite-to-nextjs-migration/', label: 'Blog'},
+  { href: '/blog', label: 'Blog' },
 ]
 
 function Navbar() {

@@ -11,7 +11,7 @@ export const metadata = {
     type: "article",
     images: [
       {
-        url: "/og-image.png", // Or create a specific blog banner image!
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "Vite to Next.js Migration",
@@ -47,24 +47,13 @@ export default function BlogPost() {
                           </header>
       
                   </section>
-      {/* <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-950/90">
-        <div className="mx-auto flex max-w-3xl items-center justify-between px-6 py-4">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
-          >
-            <FiArrowLeft size={16} />
-            <span>Back to Portfolio</span>
-          </Link>
-        </div>
-      </header> */}
 
       {/* Article Content */}
       <article className="mx-auto max-w-3xl px-6 pt-16">
         
         {/* Title & Meta */}
         <div className="mb-12 text-center">
-          <p className="mb-4 text-sm font-medium uppercase tracking-[0.25em] text-slate-500 dark:text-slate-400">
+          <p className="mb-4 text-sm font-medium uppercase tracking-[0.25em] text-slate-500 dark:text-slate-400" id='home'>
             Engineering
           </p>
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl text-slate-900 dark:text-white">
@@ -112,12 +101,13 @@ export default function BlogPost() {
           </p>
           <pre className="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-xl overflow-x-auto text-sm">
             <code>{`// Before (Vite + React Router)
-import { Link } from 'react-router-dom';
-<Link to="/projects/mybooky">View Project</Link>
+              import { Link } from 'react-router-dom';
+              <Link to="/projects/mybooky">View Project</Link>
 
-// After (Next.js)
-import Link from 'next/link';
-<Link href="/projects/mybooky">View Project</Link>`}</code>
+              // After (Next.js)
+              import Link from 'next/link';
+              <Link href="/projects/mybooky">View Project</Link>`}
+            </code>
           </pre>
 
           <h3 className="text-xl font-semibold text-slate-900 dark:text-white mt-8 mb-3">Metadata & SEO</h3>
@@ -126,10 +116,11 @@ import Link from 'next/link';
           </p>
           <pre className="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-xl overflow-x-auto text-sm">
             <code>{`// After (Next.js)
-export const metadata = {
-  title: 'My Project | Dimie Egberipou',
-  description: 'A full-stack platform...',
-};`}</code>
+              export const metadata = {
+                title: 'My Project | Dimie Egberipou',
+                description: 'A full-stack platform...',
+              };`}
+            </code>
           </pre>
 
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white mt-12 mb-4">3. The Bugs I Didn't Anticipate</h2>
